@@ -58,7 +58,6 @@ class Fleet:
     def __str__(self) -> str:
         return f"Fleet '{self.name}': {len(self)} vehicle(s)"
 
-    # --- Stretch Goals ---
     def cars_only(self) -> List:
         """Filter active cars out. Isinstance is valid here because our explicit structural goal is type filtration, whereas generic behaviors (like report printing) should rely entirely on polymorphism."""
         from c3_types import Car
@@ -67,13 +66,11 @@ class Fleet:
     def average_kilometres(self) -> float:
         """Evaluates mean average fleet distances."""
         if not self._vehicles:
-            return 0.0  
+            return 0.0  #Safe guard against dividing by 0
         return sum(v.kilometres for v in self._vehicles.values()) / len(self._vehicles)
     
     def save(self, path: str) -> None: 
-        """
-        Serializes the internal vehicle structures safely into a standard JSON file
-        """
+        """Serializes the internal vehicle structures safely into a standard JSON file"""
         serialized_data = {
             "name": self.name,
             "vehicles": []
@@ -104,9 +101,7 @@ class Fleet:
 
     @classmethod
     def load(cls, path: str) -> "Fleet": 
-        """
-        Loads and reconstructs structural subclasses dynamically back from disk memory
-        """
+        """Loads and reconstructs structural subclasses dynamically back from disk memory"""
         from c3_types import Car, Truck, Motorcycle, Van
         from c4_electric import ElectricCar
         
